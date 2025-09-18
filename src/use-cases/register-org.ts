@@ -1,6 +1,7 @@
 import { OrgRepository } from '@/repositories/org-repository'
 import { Org } from '@prisma/client'
 import { hash } from 'bcrypt'
+import { InvalidCredentialsError } from './errors/invalid-credentials-error'
 
 interface orgUseCaseRequest {
   email: string
@@ -30,6 +31,11 @@ export class RegisterOrgUseCase {
     zip_code,
     city,
   }: orgUseCaseRequest): Promise<orgUseCaseResponse> {
+    const verifyOrgsSameEmail = await this.orgRepository.findByEmail(email)
+
+    if (verifyOrgsSameEmail) {
+      throw new InvalidCredentialsError()
+    }
     const passwordHashed = await hash(password, 6)
 
     const orgs = await this.orgRepository.create({

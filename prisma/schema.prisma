@@ -19,6 +19,7 @@ model Pet {
   age         Int
   size        Decimal
   environment String
+  available   Boolean
 
   org    Org    @relation(fields: [org_id], references: [id])
   org_id String

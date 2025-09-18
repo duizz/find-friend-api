@@ -7,6 +7,7 @@ interface registerPetUseCaseRequest {
   size: number
   environment: string
   org_id: string
+  available: boolean
 }
 
 interface registerPetUseCaseResponse {
@@ -22,6 +23,7 @@ export class RegisterPetUseCase {
     size,
     environment,
     org_id,
+    available,
   }: registerPetUseCaseRequest): Promise<registerPetUseCaseResponse> {
     const pet = await this.petRepository.create({
       name,
@@ -29,6 +31,7 @@ export class RegisterPetUseCase {
       size,
       environment,
       org_id,
+      available,
     })
 
     return { pet }

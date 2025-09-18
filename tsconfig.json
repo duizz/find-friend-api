@@ -8,9 +8,6 @@
     "target": "es2022",
 
     "baseUrl": "./",
-    "paths": {
-      "@/*": ["./src/*"]
-    },
 
     "strict": true,
     "esModuleInterop": true,

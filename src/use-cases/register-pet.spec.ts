@@ -18,6 +18,7 @@ describe('Register Pet Use Case', () => {
       environment: 'casa',
       size: 12.3,
       org_id: 'org-01',
+      available: true,
     })
 
     expect(pet.id).toEqual(expect.any(String))

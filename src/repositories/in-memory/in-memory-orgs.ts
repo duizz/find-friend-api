@@ -6,6 +6,20 @@ import { hash } from 'bcrypt'
 export class InMemoryOrgsRepository implements OrgRepository {
   public orgs: Org[] = []
 
+  async findManyOrgsCity(city: string) {
+    return this.orgs.filter((orgs) => orgs.city === city)
+  }
+
+  async findByEmail(email: string) {
+    const orgs = this.orgs.find((index) => index.email === email)
+
+    if (!orgs) {
+      return null
+    }
+
+    return orgs
+  }
+
   async create(data: Prisma.OrgCreateInput) {
     const org: Org = {
       id: randomUUID(),

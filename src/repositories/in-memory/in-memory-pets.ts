@@ -6,6 +6,12 @@ import { Decimal } from '@prisma/client/runtime/library'
 export class InMemoryPetsRepository implements PetRepository {
   public pets: Pet[] = []
 
+  async findManyAvailablePets(orgId: string[]) {
+    return this.pets.filter(
+      (index) => orgId.includes(index.org_id) && index.available === true,
+    )
+  }
+
   async create(data: Prisma.PetUncheckedCreateInput) {
     const pet: Pet = {
       id: randomUUID(),
@@ -14,6 +20,7 @@ export class InMemoryPetsRepository implements PetRepository {
       size: new Decimal(data.size.toString()),
       environment: data.environment,
       org_id: data.org_id,
+      available: data.available,
     }
     this.pets.push(pet)
 
