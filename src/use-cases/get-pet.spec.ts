@@ -1,15 +1,15 @@
 import { InMemoryPetsRepository } from 'src/repositories/in-memory/in-memory-pets'
 import { beforeEach, describe, expect, it } from 'vitest'
-import { FindPetDetailsUseCase } from './find-pet-details'
+import { GetPetUseCase } from './get-pet'
 import { PetNotFoundError } from './errors/pet-not-found-error'
 
 describe('Find Pet Details Use Case', () => {
   let petRepository: InMemoryPetsRepository
-  let sut: FindPetDetailsUseCase
+  let sut: GetPetUseCase
 
   beforeEach(() => {
     petRepository = new InMemoryPetsRepository()
-    sut = new FindPetDetailsUseCase(petRepository)
+    sut = new GetPetUseCase(petRepository)
   })
 
   it('should be able to list a unique pet', async () => {

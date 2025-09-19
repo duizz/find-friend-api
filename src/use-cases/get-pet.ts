@@ -10,7 +10,7 @@ interface FindPetDetailsUseCaseResponse {
   pet: Pet
 }
 
-export class FindPetDetailsUseCase {
+export class GetPetUseCase {
   constructor(private petRepository: PetRepository) {}
 
   async execute({
