@@ -13,6 +13,7 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
     neighborhood: z.string(),
     zip_code: z.string(),
     city: z.string(),
+    roles: z.enum(['ADMIN', 'USER']),
   })
 
   const {
@@ -24,6 +25,7 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
     neighborhood,
     zip_code,
     city,
+    roles,
   } = registerOrgSchema.parse(request.body)
 
   const registerOrgUseCase = makeRegisterOrg()
@@ -38,6 +40,7 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
       neighborhood,
       zip_code,
       city,
+      roles,
     })
   } catch (error) {
     if (error instanceof InvalidCredentialsError) {

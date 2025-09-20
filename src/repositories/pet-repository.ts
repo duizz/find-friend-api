@@ -2,7 +2,7 @@ import { Pet, Prisma } from '@prisma/client'
 export interface searchParam {
   name?: string
   age?: number
-  size?: number
+  size?: string
   environment?: string
   available?: boolean
 }

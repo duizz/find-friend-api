@@ -6,7 +6,7 @@ export async function register(request: FastifyRequest, reply: FastifyReply) {
   const registerPetScheama = z.object({
     name: z.string(),
     age: z.number(),
-    size: z.number(),
+    size: z.string(),
     environment: z.string(),
     available: z.boolean(),
     org_id: z.string(),

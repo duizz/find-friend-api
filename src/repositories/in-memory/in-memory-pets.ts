@@ -1,7 +1,6 @@
 import { Prisma, Pet } from '@prisma/client'
 import { PetRepository, searchParam } from '../pet-repository'
 import { randomUUID } from 'node:crypto'
-import { Decimal } from '@prisma/client/runtime/library'
 
 export class InMemoryPetsRepository implements PetRepository {
   public pets: Pet[] = []
@@ -39,7 +38,7 @@ export class InMemoryPetsRepository implements PetRepository {
       id: data.id ?? randomUUID(),
       name: data.name,
       age: data.age,
-      size: new Decimal(data.size).toNumber(),
+      size: data.size,
       environment: data.environment,
       org_id: data.org_id,
       available: data.available,

@@ -1,27 +1,27 @@
-import { Prisma, PrismaClient } from '@prisma/client'
+import { Prisma } from '@prisma/client'
 import { PetRepository, searchParam } from '../pet-repository'
+import { prisma } from 'src/lib/prisma'
 
 export class PrismaPetsRepository implements PetRepository {
-  prisma = new PrismaClient()
   async create(data: Prisma.PetUncheckedCreateInput) {
-    return await this.prisma.pet.create({
+    return await prisma.pet.create({
       data,
     })
   }
 
   async findManyAvailablePets(orgId: string[]) {
-    return await this.prisma.pet.findMany({
+    return await prisma.pet.findMany({
       where: {
-        org_id: String(orgId),
-        AND: {
-          available: true,
+        org_id: {
+          in: orgId,
         },
+        available: true,
       },
     })
   }
 
   async searchManyPets(search: searchParam, page: number) {
-    return await this.prisma.pet.findMany({
+    return await prisma.pet.findMany({
       where: {
         age: search.age,
         available: search.available,
@@ -34,7 +34,7 @@ export class PrismaPetsRepository implements PetRepository {
   }
 
   async findById(petId: string) {
-    return await this.prisma.pet.findUnique({
+    return await prisma.pet.findUnique({
       where: {
         id: petId,
       },

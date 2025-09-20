@@ -17,7 +17,7 @@ model Pet {
   id          String  @id @default(uuid())
   name        String
   age         Int
-  size        Decimal
+  size        String
   environment String
   available   Boolean
 
@@ -25,6 +25,11 @@ model Pet {
   org_id String
 
   @@map("pets")
+}
+
+enum roles {
+  USER
+  ADMIN
 }
 
 model Org {
@@ -38,7 +43,9 @@ model Org {
   neighborhood String
   zip_code     String
   city         String
-  Pet          Pet[]
+
+  roles roles @default(USER)
+  Pet   Pet[]
 
   @@map("orgs")
 }

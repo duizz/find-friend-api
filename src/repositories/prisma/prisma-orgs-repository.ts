@@ -1,17 +1,16 @@
-import { Prisma, PrismaClient } from '@prisma/client'
+import { Prisma } from '@prisma/client'
 import { OrgRepository } from '../org-repository'
+import { prisma } from 'src/lib/prisma'
 
 export class PrismaOrgsRepository implements OrgRepository {
-  prisma = new PrismaClient()
-
   async create(data: Prisma.OrgCreateInput) {
-    return await this.prisma.org.create({
+    return await prisma.org.create({
       data,
     })
   }
 
   async findManyCity(city: string) {
-    return await this.prisma.org.findMany({
+    return await prisma.org.findMany({
       where: {
         city,
       },
@@ -19,7 +18,7 @@ export class PrismaOrgsRepository implements OrgRepository {
   }
 
   async findByEmail(email: string) {
-    return await this.prisma.org.findFirst({
+    return await prisma.org.findFirst({
       where: {
         email,
       },

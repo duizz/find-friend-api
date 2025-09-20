@@ -6,7 +6,7 @@ import { z } from 'zod'
 export async function attributes(request: FastifyRequest, reply: FastifyReply) {
   const findPetAttributesSchema = z.object({
     age: z.coerce.number().optional(),
-    size: z.coerce.number().optional(),
+    size: z.string().optional(),
     environment: z.string().optional(),
     name: z.string().optional(),
     available: z.coerce.boolean().optional(),

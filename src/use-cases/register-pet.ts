@@ -4,7 +4,7 @@ import { Pet } from '@prisma/client'
 interface registerPetUseCaseRequest {
   name: string
   age: number
-  size: number
+  size: string
   environment: string
   org_id: string
   available: boolean

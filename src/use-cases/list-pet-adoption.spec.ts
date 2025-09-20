@@ -32,7 +32,7 @@ describe('Available Pets Adoption', () => {
       name: 'amorinha',
       age: 9,
       environment: 'casa',
-      size: 12.3,
+      size: '12.3',
       org_id: org.id,
       available: true,
     })
@@ -41,7 +41,7 @@ describe('Available Pets Adoption', () => {
       name: 'amorinha',
       age: 9,
       environment: 'casa',
-      size: 12.3,
+      size: '12.3',
       org_id: org.id,
       available: true,
     })
@@ -50,7 +50,7 @@ describe('Available Pets Adoption', () => {
       name: 'amorinha 2 ',
       age: 9,
       environment: 'casa',
-      size: 12.3,
+      size: '12.3',
       org_id: org.id,
       available: false,
     })
@@ -81,7 +81,7 @@ describe('Available Pets Adoption', () => {
       name: 'amorinha 2 ',
       age: 9,
       environment: 'casa',
-      size: 12.3,
+      size: '12.3',
       org_id: org.id,
       available: false,
     })

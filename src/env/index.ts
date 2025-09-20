@@ -5,6 +5,7 @@ const environmentSchema = z.object({
     .enum(['development', 'test', 'production'])
     .default('development'),
   PORT: z.coerce.number(),
+  JWT_SECRET: z.string(),
 })
 
 const _env = environmentSchema.safeParse(process.env)

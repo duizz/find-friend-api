@@ -18,7 +18,7 @@ describe('Search Pet Attribute Use Case', () => {
       environment: 'casa',
       age: 9,
       available: true,
-      size: 1.23,
+      size: '1.23',
       org_id: 'org-01',
     })
     await petRepository.create({
@@ -26,13 +26,13 @@ describe('Search Pet Attribute Use Case', () => {
       environment: 'casa',
       age: 10,
       available: true,
-      size: 1.23,
+      size: '1.23',
       org_id: 'org-01',
     })
 
     const { pet } = await sut.execute({
       search: {
-        size: 1.23,
+        size: '1.23',
       },
       page: 1,
     })
@@ -40,10 +40,10 @@ describe('Search Pet Attribute Use Case', () => {
     expect(pet).toHaveLength(2)
     expect(pet).toEqual([
       expect.objectContaining({
-        size: 1.23,
+        size: '1.23',
       }),
       expect.objectContaining({
-        size: 1.23,
+        size: '1.23',
       }),
     ])
   })
@@ -54,7 +54,7 @@ describe('Search Pet Attribute Use Case', () => {
       environment: 'casa',
       age: 10,
       available: true,
-      size: 1.23,
+      size: '1.23',
       org_id: 'org-01',
     })
 

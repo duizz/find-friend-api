@@ -22,6 +22,7 @@ describe('Register Org Use Case', () => {
       phone: '3929392',
       street: 'rua dos alfeneiros',
       zip_code: '2323234',
+      roles: 'ADMIN',
     })
 
     expect(orgs.id).toEqual(expect.any(String))
@@ -39,6 +40,7 @@ describe('Register Org Use Case', () => {
       phone: '3929392',
       street: 'rua dos alfeneiros',
       zip_code: '2323234',
+      roles: 'ADMIN',
     })
 
     await expect(() =>
@@ -51,6 +53,7 @@ describe('Register Org Use Case', () => {
         phone: '3929392',
         street: 'rua dos alfeneiros',
         zip_code: '2323234',
+        roles: 'ADMIN',
       }),
     ).rejects.toBeInstanceOf(InvalidCredentialsError)
   })

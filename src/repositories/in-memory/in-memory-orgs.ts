@@ -31,6 +31,7 @@ export class InMemoryOrgsRepository implements OrgRepository {
       phone: data.phone,
       street: data.street,
       zip_code: data.zip_code,
+      roles: 'USER',
     }
     this.orgs.push(org)
 

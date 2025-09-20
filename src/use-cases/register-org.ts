@@ -1,5 +1,5 @@
 import { OrgRepository } from '../repositories/org-repository'
-import { Org } from '@prisma/client'
+import { Org, roles } from '@prisma/client'
 import { hash } from 'bcrypt'
 import { InvalidCredentialsError } from './errors/invalid-credentials-error'
 
@@ -12,6 +12,7 @@ interface orgUseCaseRequest {
   neighborhood: string
   zip_code: string
   city: string
+  roles: roles
 }
 
 interface orgUseCaseResponse {
@@ -30,6 +31,7 @@ export class RegisterOrgUseCase {
     neighborhood,
     zip_code,
     city,
+    roles,
   }: orgUseCaseRequest): Promise<orgUseCaseResponse> {
     const verifyOrgsSameEmail = await this.orgRepository.findByEmail(email)
 
@@ -47,6 +49,7 @@ export class RegisterOrgUseCase {
       neighborhood,
       zip_code,
       city,
+      roles,
     })
 
     return { orgs }
