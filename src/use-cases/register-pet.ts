@@ -1,4 +1,4 @@
-import { PetRepository } from '@/repositories/pet-repository'
+import { PetRepository } from '../repositories/pet-repository'
 import { Pet } from '@prisma/client'
 
 interface registerPetUseCaseRequest {

@@ -1,7 +1,10 @@
 import fastify from 'fastify'
 import { ZodError, z } from 'zod'
+import { generalRoutes } from './http/controllers/routes'
 
 export const app = fastify()
+
+app.register(generalRoutes)
 
 app.setErrorHandler((error, _request, reply) => {
   if (error instanceof ZodError) {

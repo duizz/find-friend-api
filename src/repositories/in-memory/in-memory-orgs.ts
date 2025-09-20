@@ -6,7 +6,7 @@ import { hash } from 'bcrypt'
 export class InMemoryOrgsRepository implements OrgRepository {
   public orgs: Org[] = []
 
-  async findManyOrgsCity(city: string) {
+  async findManyCity(city: string) {
     return this.orgs.filter((orgs) => orgs.city === city)
   }
 

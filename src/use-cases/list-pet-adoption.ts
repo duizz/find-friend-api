@@ -21,7 +21,7 @@ export class ListPetAdoptionUseCase {
   async execute({
     city,
   }: ListPetAdoptionUseCaseRequest): Promise<ListPetAdoptionUseCaseResponse> {
-    const orgsInCity = await this.orgRepository.findManyOrgsCity(city)
+    const orgsInCity = await this.orgRepository.findManyCity(city)
 
     if (!orgsInCity) {
       throw new CityNotFoundError()
